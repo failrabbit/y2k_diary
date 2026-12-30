@@ -34,7 +34,6 @@
       padding: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      /* High-detail Pink/Purple Leopard outer wallpaper via SVG data URI */
       background-color: #2d004d;
       background-image:
         radial-gradient(circle at 20% 20%, rgba(255, 20, 147, 0.35), transparent 45%),
@@ -46,7 +45,6 @@
     .font-jua { font-family: 'Jua', sans-serif; }
     .font-pacifico { font-family: 'Pacifico', cursive; }
 
-    /* Inner Page Wallpaper Themes */
     .theme-pink-leopard {
       background-color: #fff0f7;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Crect width='110' height='110' fill='%23fff0f7'/%3E%3Cg opacity='0.28'%3E%3Cpath d='M20 22c-6 2-8 8-4 13 3 4 10 4 13-1 3-5 1-10-4-12-2-1-4-1-5 0z' fill='%23ff69b4' stroke='%234b0082' stroke-width='2.5' stroke-dasharray='14 4'/%3E%3Cpath d='M78 24c-5 2-8 7-5 12 3 4 9 4 12-1 3-4 0-9-4-11-1 0-2 0-3 0z' fill='%23d946ef' stroke='%23ff1493' stroke-width='2.5' stroke-dasharray='12 4'/%3E%3Cpath d='M48 72c-7 1-11 8-7 14 3 5 11 6 16 1 5-5 2-12-4-15-2 0-3 0-5 0z' fill='%23ff1493' stroke='%23000' stroke-width='2.5' stroke-dasharray='16 5'/%3E%3Ccircle cx='18' cy='76' r='3' fill='%23ffd700'/%3E%3Ccircle cx='92' cy='78' r='3.5' fill='%23a855f7'/%3E%3C/g%3E%3C/svg%3E");
@@ -65,7 +63,6 @@
       background-size: 22px 22px;
     }
 
-    /* High-detail Cover Leopard */
     .cover-leopard {
       background-color: #ff2ea6;
       background-image:
@@ -74,7 +71,6 @@
       background-size: cover, 130px 130px;
     }
 
-    /* Y2K Glossy Chrome & Beveled Effects */
     .y2k-chrome-btn {
       background: linear-gradient(180deg, #ff85c8 0%, #ff1493 48%, #c0007a 52%, #ff5ab8 100%);
       border: 2.5px solid #000;
@@ -118,7 +114,6 @@
       box-shadow: 4px 4px 0 #4b0082;
     }
 
-    /* Binder Rings */
     .binder-ring {
       width: 34px;
       height: 18px;
@@ -128,7 +123,6 @@
       box-shadow: 2px 3px 5px rgba(0,0,0,0.45), inset 0 2px 2px #fff;
     }
 
-    /* Lined paper for diary */
     .diary-lines {
       background-image: repeating-linear-gradient(
         transparent,
@@ -139,7 +133,6 @@
       line-height: 32px;
     }
 
-    /* Hanging charm animation */
     @keyframes sway {
       0%, 100% { transform: rotate(-4deg); }
       50% { transform: rotate(5deg); }
@@ -161,7 +154,6 @@
       animation: twinkle 2.2s ease-in-out infinite;
     }
 
-    /* Polaroid / Purikura tape */
     .washi-tape {
       background: repeating-linear-gradient(
         -45deg,
@@ -174,12 +166,10 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #fce7f3; }
     ::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 99px; border: 1px solid #000; }
 
-    /* Flip/Open Transition */
     .view-enter {
       animation: popOpen 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -188,12 +178,12 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Draggable/Floating Stickers overlay */
     .placed-sticker {
       position: absolute;
       cursor: grab;
       user-select: none;
       touch-action: none;
+      pointer-events: auto;
       filter: drop-shadow(0 3px 4px rgba(0,0,0,0.45));
       z-index: 40;
       transition: transform 0.1s ease;
@@ -206,20 +196,16 @@
 </head>
 <body class="flex items-center justify-center p-2 sm:p-5">
 
-  <!-- Main Diary Container (Responsive: phone full-width, desktop ring-binder) -->
+  <!-- Main Diary Container -->
   <div id="appRoot" class="relative w-full max-w-[960px] mx-auto my-2 sm:my-4">
 
-    <!-- Top Floating Decorative Sparkles -->
     <div class="pointer-events-none select-none hidden sm:block absolute -top-6 -left-6 text-4xl sparkle-twinkle z-50">✨</div>
     <div class="pointer-events-none select-none hidden sm:block absolute -top-5 -right-5 text-4xl sparkle-twinkle z-50" style="animation-delay:0.8s;">💖</div>
     <div class="pointer-events-none select-none hidden sm:block absolute -bottom-5 -left-5 text-3xl sparkle-twinkle z-50" style="animation-delay:1.2s;">⭐</div>
 
-    <!-- ============================= -->
-    <!-- 1. DIARY COVER VIEW (표지)     -->
-    <!-- ============================= -->
+    <!-- 1. DIARY COVER VIEW (표지) -->
     <section id="coverView" class="view-enter relative cover-leopard rounded-[28px] border-[4px] border-black shadow-[0_14px_0_#000,0_22px_40px_rgba(0,0,0,0.65)] p-5 sm:p-10 min-h-[590px] sm:min-h-[650px] flex flex-col justify-between overflow-hidden">
 
-      <!-- Decorative Binder Rings on Left Edge -->
       <div class="hidden sm:flex flex-col justify-between absolute left-[-14px] top-12 bottom-12 z-20 pointer-events-none">
         <div class="binder-ring"></div>
         <div class="binder-ring"></div>
@@ -229,18 +215,14 @@
         <div class="binder-ring"></div>
       </div>
 
-      <!-- Top Clip & Brooch Decoration Bar -->
       <div class="absolute top-0 left-6 sm:left-14 flex items-start gap-2 sm:gap-3 z-20 pointer-events-none select-none">
-        <!-- Giant Glitter Binder Clip (집게) -->
         <div class="charm-sway flex flex-col items-center -mt-1">
           <div class="w-10 h-6 sm:w-12 sm:h-7 rounded-t-xl border-[3px] border-black bg-gradient-to-b from-yellow-200 via-yellow-400 to-amber-500 shadow-md flex items-center justify-center text-xs font-bold">♥</div>
           <div class="w-7 h-5 border-x-[3px] border-b-[3px] border-black bg-pink-500 rounded-b-md shadow"></div>
         </div>
-        <!-- Leopard Ribbon Bow -->
         <div class="charm-sway-delay mt-2 text-3xl sm:text-4xl drop-shadow-[0_3px_3px_rgba(0,0,0,0.6)]">🎀</div>
       </div>
 
-      <!-- Right Side Hanging Charm Chain ("주렁주렁" 스타일) -->
       <div class="absolute top-0 right-3 sm:right-8 flex flex-col items-center z-20 pointer-events-none select-none charm-sway">
         <div class="w-1 h-8 sm:h-12 bg-gradient-to-b from-yellow-200 to-yellow-500 border-x border-black"></div>
         <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full y2k-silver-plate flex items-center justify-center text-2xl sm:text-3xl shadow-lg">👑</div>
@@ -250,19 +232,15 @@
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-yellow-200 to-amber-500 border-[2.5px] border-black flex items-center justify-center text-lg sm:text-xl shadow-lg">🔐</div>
       </div>
 
-      <!-- Bottom Left Brooch & Safety Pin Cluster -->
       <div class="absolute bottom-3 left-3 sm:bottom-5 sm:left-10 flex items-center gap-1.5 sm:gap-2 z-20 pointer-events-none select-none">
         <span class="px-2.5 py-1 rounded-full y2k-silver-plate text-xs sm:text-sm font-bold text-pink-700 -rotate-6">💎 BLING</span>
         <span class="text-2xl sm:text-3xl rotate-12 drop-shadow">Safety📌</span>
         <span class="text-2xl sm:text-3xl -rotate-12 drop-shadow">🐆</span>
       </div>
 
-      <!-- Subtle glossy diagonal sheen -->
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/5 via-white/20 to-transparent"></div>
 
-      <!-- Center Cover Title & Owner Nameplate -->
       <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center my-8 sm:my-10 px-2">
-        <!-- Editable Cover Title Plate (No label or subtitle above) -->
         <div class="w-full max-w-md mb-5">
           <input
             id="coverTitleInput"
@@ -273,7 +251,6 @@
           />
         </div>
 
-        <!-- Editable Owner Name Plate -->
         <div class="w-full max-w-xs mb-7">
           <div class="flex items-center y2k-silver-plate rounded-full px-4 py-2 gap-2">
             <span class="text-lg">💖</span>
@@ -288,7 +265,6 @@
           </div>
         </div>
 
-        <!-- Open Diary Button -->
         <button
           id="openDiaryBtn"
           class="y2k-chrome-btn font-jua text-white text-xl sm:text-2xl px-9 sm:px-12 py-3.5 sm:py-4 rounded-full flex items-center gap-2 tracking-wide cursor-pointer"
@@ -302,7 +278,6 @@
         </p>
       </div>
 
-      <!-- Metallic Clasp on Right Edge -->
       <div class="hidden sm:flex items-center justify-center absolute right-[-6px] top-1/2 -translate-y-1/2 w-14 h-20 rounded-l-2xl y2k-silver-plate z-30 shadow-xl">
         <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-fuchsia-700 border-2 border-black flex items-center justify-center text-white text-sm shadow-inner">
           ♥
@@ -310,15 +285,11 @@
       </div>
     </section>
 
-    <!-- ============================= -->
-    <!-- 2. INSIDE DIARY VIEW (속지)    -->
-    <!-- ============================= -->
+    <!-- 2. INSIDE DIARY VIEW (속지) -->
     <section id="insideView" class="hidden relative flex-col rounded-[26px] border-[4px] border-black shadow-[0_12px_0_#000,0_20px_40px_rgba(0,0,0,0.65)] overflow-hidden min-h-[640px] theme-pink-leopard">
 
-      <!-- Floating Stickers Layer (User placed stickers) -->
       <div id="stickerLayer" class="pointer-events-none absolute inset-0 overflow-hidden z-30"></div>
 
-      <!-- Top Header Bar (with Back to Cover, Title, Theme & Sticker Bar toggle) -->
       <header class="relative z-40 flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 sm:py-3 cover-leopard border-b-[3.5px] border-black text-white">
         <div class="flex items-center gap-2 min-w-0">
           <button id="backToCoverBtn" class="y2k-silver-plate text-black font-jua text-xs sm:text-sm px-3 py-1.5 rounded-full hover:scale-105 transition shrink-0">
@@ -339,10 +310,8 @@
         </div>
       </header>
 
-      <!-- Collapsible Sticker & Wallpaper Decorator Bar -->
       <div id="decoBar" class="hidden relative z-40 bg-purple-950/95 border-b-[3px] border-black px-3 py-2.5 text-white">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <!-- Wallpaper Themes -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-bold text-yellow-300 mr-1">속지 테마:</span>
             <button data-theme="theme-pink-leopard" class="theme-btn px-2.5 py-1 rounded-full text-xs font-bold border-2 border-white bg-pink-500 hover:scale-105 transition">핑크 호피</button>
@@ -350,7 +319,6 @@
             <button data-theme="theme-glitter-grid" class="theme-btn px-2.5 py-1 rounded-full text-xs font-bold border-2 border-white bg-fuchsia-500 hover:scale-105 transition">글리터 모눈</button>
           </div>
 
-          <!-- Add Floating Stickers -->
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-bold text-pink-300">스티커 붙이기:</span>
             <button class="add-sticker-btn text-xl bg-white/15 hover:bg-white/30 rounded-lg px-1.5 py-0.5 transition" data-emoji="💖">💖</button>
@@ -363,10 +331,21 @@
             <button id="clearStickersBtn" class="text-[11px] bg-red-500 hover:bg-red-600 text-white font-bold px-2 py-1 rounded-full border border-black ml-1">초기화</button>
           </div>
         </div>
-        <p class="text-[11px] text-pink-200 mt-1.5">💡 스티커를 클릭해 추가한 뒤 화면 원하는 곳으로 드래그해서 꾸며보세요!</p>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-pink-400/40">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-bold text-yellow-300 mr-1">데이터 이동:</span>
+            <button id="backupDataBtn" class="px-3 py-1 rounded-full text-xs font-bold border-2 border-black bg-yellow-300 hover:bg-yellow-400 text-black shadow-sm transition">
+              💾 백업
+            </button>
+            <label class="cursor-pointer px-3 py-1 rounded-full text-xs font-bold border-2 border-black bg-pink-200 hover:bg-pink-300 text-purple-950 shadow-sm transition inline-flex items-center">
+              <span>📂 복원</span>
+              <input id="restoreFileInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <p class="text-[11px] text-pink-200">💡 스티커를 클릭해 추가한 뒤 화면 원하는 곳으로 드래그해서 꾸며보세요!</p>
+        </div>
       </div>
 
-      <!-- Index Tab Navigation (4 Tabs) -->
       <nav class="relative z-40 grid grid-cols-4 gap-1.5 sm:gap-2 px-2.5 sm:px-5 pt-3 pb-2 bg-white/50 border-b-[2.5px] border-black/20">
         <button data-tab="todo" class="tab-btn font-jua text-xs sm:text-base py-2 sm:py-2.5 rounded-t-2xl border-[2.5px] border-black transition flex items-center justify-center gap-1 shadow-sm">
           <span>✅</span> <span>할일</span>
@@ -382,12 +361,8 @@
         </button>
       </nav>
 
-      <!-- Main Tab Content Area -->
       <main class="relative z-20 flex-1 p-3 sm:p-5 pb-8 overflow-y-auto">
-
-        <!-- ============================== -->
-        <!-- TAB 1: 할일 (Checklist)         -->
-        <!-- ============================== -->
+        <!-- TAB 1: 할일 -->
         <div id="tab-todo" class="tab-panel space-y-4">
           <div class="y2k-card rounded-2xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -398,7 +373,6 @@
               <input id="todoDateInput" type="date" class="px-3 py-1.5 rounded-xl border-2 border-black bg-pink-50 font-bold text-sm text-purple-900 focus:outline-none focus:ring-2 focus:ring-pink-400" />
             </div>
 
-            <!-- Progress Bar -->
             <div class="mb-4">
               <div class="flex justify-between text-xs font-bold text-purple-900 mb-1">
                 <span>달성률</span>
@@ -409,7 +383,6 @@
               </div>
             </div>
 
-            <!-- Add Todo Form -->
             <form id="todoForm" class="flex gap-2 mb-4">
               <input
                 id="todoTextInput"
@@ -422,14 +395,11 @@
               </button>
             </form>
 
-            <!-- Todo List -->
             <ul id="todoList" class="space-y-2.5"></ul>
           </div>
         </div>
 
-        <!-- ============================== -->
-        <!-- TAB 2: 일상&사진 (Photo Log)    -->
-        <!-- ============================== -->
+        <!-- TAB 2: 일상&사진 -->
         <div id="tab-photo" class="tab-panel hidden space-y-4">
           <div class="y2k-card rounded-2xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -440,7 +410,6 @@
               <input id="photoDateInput" type="date" class="px-3 py-1.5 rounded-xl border-2 border-black bg-purple-50 font-bold text-sm text-purple-900 focus:outline-none focus:ring-2 focus:ring-fuchsia-400" />
             </div>
 
-            <!-- Upload Photo + Note Form -->
             <form id="photoForm" class="space-y-3 bg-gradient-to-br from-pink-50 to-purple-50 p-3.5 rounded-2xl border-2 border-dashed border-pink-400">
               <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                 <label class="cursor-pointer y2k-silver-plate px-4 py-2 rounded-xl font-jua text-sm text-purple-950 flex items-center gap-2 hover:scale-[1.02] transition">
@@ -470,7 +439,6 @@
             </form>
           </div>
 
-          <!-- Filter & Polaroid Gallery -->
           <div class="flex items-center justify-between px-1">
             <h3 class="font-jua text-base text-purple-950">✨ 저장된 프리쿠라 &amp; 일상 피드</h3>
             <button id="togglePhotoFilterBtn" class="text-xs font-bold px-3 py-1 rounded-full bg-white border-2 border-black text-pink-600 shadow-sm">
@@ -480,9 +448,7 @@
           <div id="photoGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- ============================== -->
-        <!-- TAB 3: 일기 (Diary)             -->
-        <!-- ============================== -->
+        <!-- TAB 3: 일기 -->
         <div id="tab-diary" class="tab-panel hidden space-y-4">
           <div class="y2k-card rounded-2xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -494,7 +460,6 @@
             </div>
 
             <form id="diaryForm" class="space-y-3">
-              <!-- Mood Selector -->
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-bold text-purple-900">오늘의 기분:</span>
                 <div id="moodSelector" class="flex items-center gap-1.5 flex-wrap">
@@ -530,26 +495,21 @@
             </form>
           </div>
 
-          <!-- Past Diary Entries List -->
           <div class="space-y-2.5">
             <h3 class="font-jua text-base text-purple-950 px-1">📚 지난 일기 모아보기</h3>
             <div id="diaryList" class="space-y-2.5"></div>
           </div>
         </div>
 
-        <!-- ============================== -->
-        <!-- TAB 4: 캘린더 (Calendar)        -->
-        <!-- ============================== -->
+        <!-- TAB 4: 캘린더 -->
         <div id="tab-calendar" class="tab-panel hidden space-y-4">
           <div class="y2k-card rounded-2xl p-3 sm:p-4">
-            <!-- Month Header -->
             <div class="flex items-center justify-between mb-3">
               <button id="prevMonthBtn" class="y2k-silver-plate px-3 py-1 rounded-full font-jua text-sm text-black">◀</button>
               <h2 id="calendarMonthLabel" class="font-jua text-xl sm:text-2xl text-pink-600">2026년 12월</h2>
               <button id="nextMonthBtn" class="y2k-silver-plate px-3 py-1 rounded-full font-jua text-sm text-black">▶</button>
             </div>
 
-            <!-- Weekdays -->
             <div class="grid grid-cols-7 text-center text-xs font-bold mb-1.5">
               <div class="text-pink-600">일</div>
               <div class="text-purple-900">월</div>
@@ -560,10 +520,8 @@
               <div class="text-indigo-600">토</div>
             </div>
 
-            <!-- Days Grid -->
             <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
 
-            <!-- Legend -->
             <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-purple-800 mt-3 pt-2 border-t border-pink-200">
               <span>● <span class="text-pink-500">일정</span></span>
               <span>● <span class="text-purple-600">할일</span></span>
@@ -572,7 +530,6 @@
             </div>
           </div>
 
-          <!-- Selected Date Events Panel -->
           <div class="y2k-card rounded-2xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 class="font-jua text-lg text-purple-950">
@@ -604,14 +561,33 @@
     </section>
   </div>
 
-  <!-- Custom Toast Message Box (No alert/confirm!) -->
+  <!-- Custom Toast Message Box -->
   <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-black text-yellow-200 border-2 border-pink-400 font-jua text-sm shadow-2xl">
     저장 완료! 💖
   </div>
 
+  <!-- Custom Restore Confirmation Modal -->
+  <div id="restoreModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/65 p-4 backdrop-blur-[2px]">
+    <div class="w-full max-w-sm rounded-3xl border-[3.5px] border-black bg-gradient-to-b from-pink-50 to-purple-50 p-5 shadow-[0_8px_0_#000] text-center">
+      <div class="text-3xl mb-2">📂✨</div>
+      <h3 class="font-jua text-xl text-purple-950 mb-1.5">백업 파일 복원하기</h3>
+      <p id="restoreModalDesc" class="text-xs sm:text-sm text-purple-900 font-bold leading-relaxed mb-4">
+        선택한 백업 파일로 현재 다이어리 데이터를 교체할까요?
+      </p>
+      <div class="flex items-center justify-center gap-2">
+        <button id="cancelRestoreBtn" class="flex-1 py-2 rounded-full border-2 border-black bg-white font-jua text-sm text-purple-950 hover:bg-gray-100 transition">
+          취소
+        </button>
+        <button id="confirmRestoreBtn" class="flex-1 py-2 rounded-full y2k-chrome-btn font-jua text-sm text-white">
+          복원할래요!
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =============================================
-    // 1. State & localStorage Management
+    // 1. Storage & Default State
     // =============================================
     const STORAGE_KEY = 'gyaru_leopard_diary_v1';
 
@@ -623,32 +599,32 @@
       return `${y}-${m}-${day}`;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     const defaultState = {
       coverTitle: '내맘대로 호피다이어리',
       ownerName: '이름 작성',
       theme: 'theme-pink-leopard',
-      todos: {},       // { 'YYYY-MM-DD': [{ id, text, done }] }
-      photos: [],      // [{ id, date, image, caption }]
-      diaries: [],     // [{ id, date, mood, title, content }]
-      events: {},      // { 'YYYY-MM-DD': [{ id, time, category, title }] }
-      stickers: []     // [{ id, emoji, x, y }]
+      stickers: [],
+      todos: {},
+      photos: [],
+      diaries: [],
+      events: {}
     };
-
-    let state = loadState();
-    let currentTab = 'todo';
-    let photoFilterShowAll = true;
-    let selectedMood = '👑';
-    let editingDiaryId = null;
-    let pendingPhotoBase64 = '';
-    let calYear = new Date().getFullYear();
-    let calMonth = new Date().getMonth();
-    let selectedCalDate = getTodayStr();
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
       } catch (e) {
         return structuredClone(defaultState);
       }
@@ -659,21 +635,25 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
       } catch (e) {
-        showToast('⚠️ 저장 공간이 부족해요! 큰 사진은 삭제해주세요.');
+        showToast('⚠️ 저장 공간이 부족해요! 사진을 정리해 주세요.');
         return false;
       }
     }
 
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2200);
-    }
+    let state = loadState();
+    let currentTab = 'todo';
+    let photoFilterAll = true;
+    let selectedMood = '👑';
+    let editingDiaryId = null;
+    let pendingPhotoDataUrl = '';
+
+    const today = getTodayStr();
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCalDate = today;
 
     // =============================================
-    // 2. DOM References
+    // 2. DOM Elements & Toast
     // =============================================
     const coverView = document.getElementById('coverView');
     const insideView = document.getElementById('insideView');
@@ -681,25 +661,53 @@
     const ownerNameInput = document.getElementById('ownerNameInput');
     const headerTitle = document.getElementById('headerTitle');
     const headerOwner = document.getElementById('headerOwner');
+    const toastBox = document.getElementById('toastBox');
 
-    // Sync cover inputs
-    coverTitleInput.value = state.coverTitle;
-    ownerNameInput.value = state.ownerName;
-    syncHeaderInfo();
+    const todoDateInput = document.getElementById('todoDateInput');
+    const photoDateInput = document.getElementById('photoDateInput');
+    const diaryDateInput = document.getElementById('diaryDateInput');
+
+    todoDateInput.value = today;
+    photoDateInput.value = today;
+    diaryDateInput.value = today;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('hidden');
+      }, 2400);
+    }
 
     function syncHeaderInfo() {
       headerTitle.textContent = state.coverTitle || '내맘대로 호피다이어리';
       headerOwner.textContent = state.ownerName || '이름 작성';
     }
 
-    coverTitleInput.addEventListener('input', (e) => {
-      state.coverTitle = e.target.value;
+    function applyTheme(themeClass) {
+      insideView.classList.remove('theme-pink-leopard', 'theme-purple-leopard', 'theme-glitter-grid');
+      insideView.classList.add(themeClass || 'theme-pink-leopard');
+      state.theme = themeClass || 'theme-pink-leopard';
+    }
+
+    // =============================================
+    // 3. Cover & Navigation Events
+    // =============================================
+    coverTitleInput.value = state.coverTitle || '내맘대로 호피다이어리';
+    ownerNameInput.value = state.ownerName || '이름 작성';
+    syncHeaderInfo();
+    applyTheme(state.theme);
+
+    coverTitleInput.addEventListener('input', () => {
+      state.coverTitle = coverTitleInput.value.trim() || '내맘대로 호피다이어리';
       syncHeaderInfo();
       saveState();
     });
 
-    ownerNameInput.addEventListener('input', (e) => {
-      state.ownerName = e.target.value;
+    ownerNameInput.addEventListener('input', () => {
+      state.ownerName = ownerNameInput.value.trim() || '이름 작성';
       syncHeaderInfo();
       saveState();
     });
@@ -708,7 +716,6 @@
       coverView.classList.add('hidden');
       insideView.classList.remove('hidden');
       insideView.classList.add('flex', 'view-enter');
-      applyTheme(state.theme);
       renderAll();
     });
 
@@ -719,42 +726,31 @@
       coverView.classList.add('view-enter');
     });
 
-    // =============================================
-    // 3. Theme & Floating Stickers Decorator Bar
-    // =============================================
-    const decoBar = document.getElementById('decoBar');
-    const stickerLayer = document.getElementById('stickerLayer');
-
     document.getElementById('toggleDecoBarBtn').addEventListener('click', () => {
-      decoBar.classList.toggle('hidden');
+      document.getElementById('decoBar').classList.toggle('hidden');
     });
-
-    function applyTheme(themeClass) {
-      insideView.classList.remove('theme-pink-leopard', 'theme-purple-leopard', 'theme-glitter-grid');
-      insideView.classList.add(themeClass);
-      state.theme = themeClass;
-      saveState();
-    }
 
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         applyTheme(btn.dataset.theme);
+        saveState();
         showToast('속지 테마 변경 완료! ✨');
       });
     });
 
+    // Stickers
     document.querySelectorAll('.add-sticker-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const sticker = {
-          id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          id: Date.now() + Math.random(),
           emoji: btn.dataset.emoji,
-          x: 20 + Math.floor(Math.random() * 55),
-          y: 25 + Math.floor(Math.random() * 45)
+          x: 20 + Math.random() * 60,
+          y: 25 + Math.random() * 50
         };
+        state.stickers = state.stickers || [];
         state.stickers.push(sticker);
         saveState();
         renderStickers();
-        showToast('스티커 붙이기 완료! 드래그해봐요 🎀');
       });
     });
 
@@ -765,169 +761,253 @@
       showToast('스티커를 모두 뗐어요!');
     });
 
-    function renderStickers() {
-      stickerLayer.innerHTML = '';
-      state.stickers.forEach(st => {
-        const el = document.createElement('div');
-        el.className = 'placed-sticker pointer-events-auto text-3xl sm:text-4xl';
-        el.textContent = st.emoji;
-        el.style.left = st.x + '%';
-        el.style.top = st.y + '%';
-        el.title = '드래그해서 이동 / 더블클릭해서 삭제';
+    // =============================================
+    // 3-1. JSON Backup & Restore
+    // =============================================
+    const backupDataBtn = document.getElementById('backupDataBtn');
+    const restoreFileInput = document.getElementById('restoreFileInput');
+    const restoreModal = document.getElementById('restoreModal');
+    const restoreModalDesc = document.getElementById('restoreModalDesc');
+    const cancelRestoreBtn = document.getElementById('cancelRestoreBtn');
+    const confirmRestoreBtn = document.getElementById('confirmRestoreBtn');
+    let pendingRestoreState = null;
 
-        // Drag logic (mouse + touch)
-        let dragging = false;
-        const startDrag = (clientX, clientY) => {
-          dragging = true;
-          const move = (cx, cy) => {
-            if (!dragging) return;
-            const rect = insideView.getBoundingClientRect();
-            const nx = Math.min(92, Math.max(0, ((cx - rect.left) / rect.width) * 100));
-            const ny = Math.min(92, Math.max(0, ((cy - rect.top) / rect.height) * 100));
-            st.x = nx;
-            st.y = ny;
-            el.style.left = nx + '%';
-            el.style.top = ny + '%';
-          };
-          const onMouseMove = (ev) => move(ev.clientX, ev.clientY);
-          const onTouchMove = (ev) => {
-            if (ev.touches[0]) move(ev.touches[0].clientX, ev.touches[0].clientY);
-          };
-          const stop = () => {
-            dragging = false;
-            saveState();
-            window.removeEventListener('mousemove', onMouseMove);
-            window.removeEventListener('mouseup', stop);
-            window.removeEventListener('touchmove', onTouchMove);
-            window.removeEventListener('touchend', stop);
-          };
-          window.addEventListener('mousemove', onMouseMove);
-          window.addEventListener('mouseup', stop);
-          window.addEventListener('touchmove', onTouchMove, { passive: true });
-          window.addEventListener('touchend', stop);
+    backupDataBtn.addEventListener('click', () => {
+      try {
+        const exportPayload = JSON.stringify(state, null, 2);
+        const blob = new Blob([exportPayload], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `diary-backup-${getTodayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('백업 파일 다운로드 완료! 💾💖');
+      } catch (e) {
+        showToast('⚠️ 백업 파일 생성에 실패했어요.');
+      }
+    });
+
+    function isValidDiaryBackup(obj) {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+      const hasKnownKey =
+        'coverTitle' in obj ||
+        'ownerName' in obj ||
+        'todos' in obj ||
+        'photos' in obj ||
+        'diaries' in obj ||
+        'events' in obj ||
+        'theme' in obj ||
+        'stickers' in obj;
+      if (!hasKnownKey) return false;
+      if (obj.todos && (typeof obj.todos !== 'object' || Array.isArray(obj.todos))) return false;
+      if (obj.events && (typeof obj.events !== 'object' || Array.isArray(obj.events))) return false;
+      if (obj.photos && !Array.isArray(obj.photos)) return false;
+      if (obj.diaries && !Array.isArray(obj.diaries)) return false;
+      if (obj.stickers && !Array.isArray(obj.stickers)) return false;
+      return true;
+    }
+
+    restoreFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!isValidDiaryBackup(parsed)) {
+            showToast('⚠️ 올바른 다이어리 백업 JSON 파일이 아니에요.');
+            restoreFileInput.value = '';
+            return;
+          }
+          pendingRestoreState = { ...structuredClone(defaultState), ...parsed };
+          const ownerLabel = pendingRestoreState.ownerName || '이름 작성';
+          const photoCnt = (pendingRestoreState.photos || []).length;
+          const diaryCnt = (pendingRestoreState.diaries || []).length;
+          restoreModalDesc.innerHTML =
+            `파일: <span class="text-pink-600">${escapeHtml(file.name)}</span><br/>` +
+            `(${escapeHtml(ownerLabel)} · 사진 ${photoCnt}개 · 일기 ${diaryCnt}개)<br/>` +
+            `현재 데이터를 이 백업으로 교체할까요?`;
+          restoreModal.classList.remove('hidden');
+          restoreModal.classList.add('flex');
+        } catch (err) {
+          showToast('⚠️ 파일을 읽을 수 없어요. JSON 형식을 확인해줘!');
+          restoreFileInput.value = '';
+        }
+      };
+      reader.onerror = () => {
+        showToast('⚠️ 파일 읽기 중 오류가 발생했어요.');
+        restoreFileInput.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    function closeRestoreModal() {
+      restoreModal.classList.add('hidden');
+      restoreModal.classList.remove('flex');
+      pendingRestoreState = null;
+      restoreFileInput.value = '';
+    }
+
+    cancelRestoreBtn.addEventListener('click', closeRestoreModal);
+    restoreModal.addEventListener('click', (e) => {
+      if (e.target === restoreModal) closeRestoreModal();
+    });
+
+    confirmRestoreBtn.addEventListener('click', () => {
+      if (!pendingRestoreState) return;
+      state = pendingRestoreState;
+      const saved = saveState();
+      if (saved) {
+        coverTitleInput.value = state.coverTitle || '내맘대로 호피다이어리';
+        ownerNameInput.value = state.ownerName || '이름 작성';
+        syncHeaderInfo();
+        applyTheme(state.theme || 'theme-pink-leopard');
+        renderAll();
+        showToast('백업 복원 완료! 그대로 돌아왔어요 💖✨');
+      }
+      closeRestoreModal();
+    });
+
+    function renderStickers() {
+      const layer = document.getElementById('stickerLayer');
+      layer.innerHTML = '';
+      (state.stickers || []).forEach(st => {
+        const el = document.createElement('div');
+        el.className = 'placed-sticker text-3xl sm:text-4xl';
+        el.textContent = st.emoji;
+        el.style.left = `${st.x}%`;
+        el.style.top = `${st.y}%`;
+
+        let isDragging = false;
+        const onStart = (e) => {
+          isDragging = true;
+          e.preventDefault();
+        };
+        const onMove = (e) => {
+          if (!isDragging) return;
+          const rect = layer.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const nx = Math.max(0, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+          const ny = Math.max(0, Math.min(92, ((clientY - rect.top) / rect.height) * 100));
+          st.x = nx;
+          st.y = ny;
+          el.style.left = `${nx}%`;
+          el.style.top = `${ny}%`;
+        };
+        const onEnd = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          saveState();
         };
 
-        el.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
-        el.addEventListener('touchstart', (e) => {
-          if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        el.addEventListener('dblclick', () => {
-          state.stickers = state.stickers.filter(item => item.id !== st.id);
-          saveState();
-          renderStickers();
-        });
+        el.addEventListener('mousedown', onStart);
+        el.addEventListener('touchstart', onStart, { passive: false });
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('touchend', onEnd);
 
-        stickerLayer.appendChild(el);
+        layer.appendChild(el);
       });
     }
 
     // =============================================
-    // 4. Tab Navigation
+    // 4. Tabs
     // =============================================
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
     function switchTab(tabName) {
       currentTab = tabName;
-      tabButtons.forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        if (active) {
-          btn.className = 'tab-btn font-jua text-xs sm:text-base py-2 sm:py-2.5 rounded-t-2xl border-[2.5px] border-black transition flex items-center justify-center gap-1 bg-gradient-to-b from-pink-400 to-fuchsia-600 text-white shadow-[0_3px_0_#000] -translate-y-0.5';
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-pink-500', 'text-white', '-translate-y-0.5');
+          btn.classList.remove('bg-white/90', 'text-purple-950');
         } else {
-          btn.className = 'tab-btn font-jua text-xs sm:text-base py-2 sm:py-2.5 rounded-t-2xl border-[2.5px] border-black transition flex items-center justify-center gap-1 bg-white/90 text-purple-950 hover:bg-pink-100';
+          btn.classList.remove('bg-pink-500', 'text-white', '-translate-y-0.5');
+          btn.classList.add('bg-white/90', 'text-purple-950');
         }
       });
-      tabPanels.forEach(panel => {
-        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
-      });
+
       if (tabName === 'calendar') renderCalendar();
     }
 
-    tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-
-    // =============================================
-    // 5. TAB 1: 할일 (Checklist)
-    // =============================================
-    const todoDateInput = document.getElementById('todoDateInput');
-    const todoForm = document.getElementById('todoForm');
-    const todoTextInput = document.getElementById('todoTextInput');
-    const todoList = document.getElementById('todoList');
-    const todoProgressText = document.getElementById('todoProgressText');
-    const todoProgressBar = document.getElementById('todoProgressBar');
-
-    todoDateInput.value = getTodayStr();
-    todoDateInput.addEventListener('change', renderTodos);
-
-    todoForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = todoTextInput.value.trim();
-      if (!text) return;
-      const date = todoDateInput.value || getTodayStr();
-      if (!state.todos[date]) state.todos[date] = [];
-      state.todos[date].push({ id: 'td_' + Date.now(), text, done: false });
-      todoTextInput.value = '';
-      saveState();
-      renderTodos();
-      showToast('할일 추가 완료! ✨');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    // =============================================
+    // 5. Todo Checklist
+    // =============================================
     function renderTodos() {
-      const date = todoDateInput.value || getTodayStr();
-      const items = state.todos[date] || [];
-      const doneCount = items.filter(i => i.done).length;
-      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      const dateKey = todoDateInput.value || today;
+      const list = state.todos[dateKey] || [];
+      const ul = document.getElementById('todoList');
+      ul.innerHTML = '';
 
-      todoProgressText.textContent = `${pct}% (${doneCount}/${items.length})`;
-      todoProgressBar.style.width = `${pct}%`;
+      const doneCount = list.filter(t => t.done).length;
+      const total = list.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById('todoProgressText').textContent = `${pct}% (${doneCount}/${total})`;
+      document.getElementById('todoProgressBar').style.width = `${pct}%`;
 
-      if (!items.length) {
-        todoList.innerHTML = `<li class="text-center py-8 text-sm text-purple-600 bg-pink-50/70 rounded-xl border-2 border-dashed border-pink-300">아직 등록된 할 일이 없어요!<br/>오늘 할 일을 추가해봐요 💖</li>`;
+      if (total === 0) {
+        ul.innerHTML = `<li class="text-center text-xs text-purple-400 py-6 font-bold">아직 등록된 할 일이 없어요. 오늘의 할 일을 추가해봐요! 💖</li>`;
         return;
       }
 
-      todoList.innerHTML = items.map(item => `
-        <li class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-black ${item.done ? 'bg-purple-100/80' : 'bg-white'} shadow-[2px_2px_0_#000]">
-          <button onclick="toggleTodo('${date}', '${item.id}')" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
-            <span class="w-7 h-7 rounded-full border-2 border-black flex items-center justify-center shrink-0 ${item.done ? 'bg-pink-500 text-white' : 'bg-pink-50'}">
-              ${item.done ? '💖' : ''}
-            </span>
-            <span class="text-sm sm:text-base break-all ${item.done ? 'line-through text-purple-500' : 'text-purple-950 font-bold'}">${escapeHtml(item.text)}</span>
-          </button>
-          <button onclick="deleteTodo('${date}', '${item.id}')" class="text-xs px-2 py-1 rounded-lg bg-pink-100 hover:bg-red-200 border border-black font-bold shrink-0">삭제</button>
-        </li>
-      `).join('');
+      list.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 border-black bg-white shadow-sm';
+        li.innerHTML = `
+          <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input type="checkbox" ${item.done ? 'checked' : ''} class="w-5 h-5 accent-pink-500 shrink-0" />
+            <span class="text-sm font-bold break-all ${item.done ? 'line-through text-gray-400' : 'text-purple-950'}">${escapeHtml(item.text)}</span>
+          </label>
+          <button type="button" class="text-xs px-2 py-1 rounded-full bg-pink-100 hover:bg-pink-200 border border-black font-bold shrink-0">삭제</button>
+        `;
+        li.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+          item.done = e.target.checked;
+          saveState();
+          renderTodos();
+        });
+        li.querySelector('button').addEventListener('click', () => {
+          state.todos[dateKey] = list.filter(t => t.id !== item.id);
+          saveState();
+          renderTodos();
+        });
+        ul.appendChild(li);
+      });
     }
 
-    window.toggleTodo = (date, id) => {
-      const list = state.todos[date] || [];
-      const target = list.find(t => t.id === id);
-      if (target) target.done = !target.done;
+    todoDateInput.addEventListener('change', renderTodos);
+    document.getElementById('todoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('todoTextInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const dateKey = todoDateInput.value || today;
+      state.todos[dateKey] = state.todos[dateKey] || [];
+      state.todos[dateKey].push({ id: Date.now(), text, done: false });
+      input.value = '';
       saveState();
       renderTodos();
-    };
-
-    window.deleteTodo = (date, id) => {
-      state.todos[date] = (state.todos[date] || []).filter(t => t.id !== id);
-      saveState();
-      renderTodos();
-    };
+      showToast('할 일 추가 완료! ✅');
+    });
 
     // =============================================
-    // 6. TAB 2: 일상&사진 (Daily Log & Photo)
+    // 6. Photo & Daily Log
     // =============================================
-    const photoDateInput = document.getElementById('photoDateInput');
     const photoFileInput = document.getElementById('photoFileInput');
     const photoFileName = document.getElementById('photoFileName');
     const photoPreviewWrap = document.getElementById('photoPreviewWrap');
     const photoPreviewImg = document.getElementById('photoPreviewImg');
-    const photoCaptionInput = document.getElementById('photoCaptionInput');
-    const photoGallery = document.getElementById('photoGallery');
-    const togglePhotoFilterBtn = document.getElementById('togglePhotoFilterBtn');
-
-    photoDateInput.value = getTodayStr();
-    photoDateInput.addEventListener('change', () => {
-      if (!photoFilterShowAll) renderPhotos();
-    });
 
     photoFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -935,15 +1015,15 @@
       photoFileName.textContent = file.name;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        pendingPhotoBase64 = ev.target.result;
-        photoPreviewImg.src = pendingPhotoBase64;
+        pendingPhotoDataUrl = ev.target.result;
+        photoPreviewImg.src = pendingPhotoDataUrl;
         photoPreviewWrap.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     });
 
     document.getElementById('clearPreviewBtn').addEventListener('click', () => {
-      pendingPhotoBase64 = '';
+      pendingPhotoDataUrl = '';
       photoFileInput.value = '';
       photoFileName.textContent = '선택된 사진 없음 (사진 없이 글만도 가능)';
       photoPreviewWrap.classList.add('hidden');
@@ -951,186 +1031,174 @@
 
     document.getElementById('photoForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const caption = photoCaptionInput.value.trim();
-      if (!pendingPhotoBase64 && !caption) {
-        showToast('사진을 선택하거나 내용을 입력해줘! 💕');
+      const caption = document.getElementById('photoCaptionInput').value.trim();
+      if (!pendingPhotoDataUrl && !caption) {
+        showToast('사진이나 글을 하나 이상 입력해줘! 📸');
         return;
       }
+      const dateKey = photoDateInput.value || today;
+      state.photos = state.photos || [];
       state.photos.unshift({
-        id: 'ph_' + Date.now(),
-        date: photoDateInput.value || getTodayStr(),
-        image: pendingPhotoBase64,
+        id: Date.now(),
+        date: dateKey,
+        img: pendingPhotoDataUrl,
         caption
       });
       if (saveState()) {
-        photoCaptionInput.value = '';
-        pendingPhotoBase64 = '';
+        document.getElementById('photoCaptionInput').value = '';
+        pendingPhotoDataUrl = '';
         photoFileInput.value = '';
         photoFileName.textContent = '선택된 사진 없음 (사진 없이 글만도 가능)';
         photoPreviewWrap.classList.add('hidden');
         renderPhotos();
-        showToast('프리쿠라 일상 저장 완료! 📸✨');
-      } else {
-        state.photos.shift();
+        showToast('일상 기록 저장 완료! 📸💖');
       }
     });
 
-    togglePhotoFilterBtn.addEventListener('click', () => {
-      photoFilterShowAll = !photoFilterShowAll;
-      togglePhotoFilterBtn.textContent = photoFilterShowAll ? '전체 날짜 보기' : '선택 날짜만 보기';
+    document.getElementById('togglePhotoFilterBtn').addEventListener('click', (e) => {
+      photoFilterAll = !photoFilterAll;
+      e.target.textContent = photoFilterAll ? '전체 날짜 보기' : '선택 날짜만 보기';
       renderPhotos();
+    });
+    photoDateInput.addEventListener('change', () => {
+      if (!photoFilterAll) renderPhotos();
     });
 
     function renderPhotos() {
-      const selectedDate = photoDateInput.value || getTodayStr();
-      const list = photoFilterShowAll
-        ? state.photos
-        : state.photos.filter(p => p.date === selectedDate);
+      const gallery = document.getElementById('photoGallery');
+      gallery.innerHTML = '';
+      const dateKey = photoDateInput.value || today;
+      const items = photoFilterAll
+        ? (state.photos || [])
+        : (state.photos || []).filter(p => p.date === dateKey);
 
-      if (!list.length) {
-        photoGallery.innerHTML = `<div class="sm:col-span-2 text-center py-8 text-sm text-purple-700 bg-white/80 rounded-2xl border-2 border-dashed border-purple-300">아직 등록된 일상 기록이 없어요!<br/>사진과 함께 예쁜 하루를 남겨봐요 💖</div>`;
+      if (items.length === 0) {
+        gallery.innerHTML = `<div class="sm:col-span-2 text-center text-xs text-purple-500 py-8 font-bold y2k-card rounded-2xl">아직 기록된 일상&amp;사진이 없어요! ✨</div>`;
         return;
       }
 
-      photoGallery.innerHTML = list.map((item, idx) => `
-        <article class="relative bg-white p-3 pb-4 rounded-2xl border-[3px] border-black shadow-[5px_5px_0_#ff1493] ${idx % 2 === 0 ? '-rotate-1' : 'rotate-1'} hover:rotate-0 transition">
-          <div class="washi-tape w-20 h-4 absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-sm"></div>
-          <div class="flex items-center justify-between text-xs font-bold text-purple-800 mb-2 mt-1">
-            <span class="px-2 py-0.5 rounded-full bg-pink-100 border border-black">📅 ${item.date}</span>
-            <button onclick="deletePhoto('${item.id}')" class="px-2 py-0.5 rounded-full bg-red-100 hover:bg-red-200 border border-black text-[11px]">삭제</button>
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'relative bg-white p-3 pb-4 rounded-xl border-[2.5px] border-black shadow-[4px_4px_0_#ff1493] flex flex-col gap-2';
+        card.innerHTML = `
+          <div class="washi-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 rounded-sm opacity-90"></div>
+          <div class="flex justify-between items-center text-[11px] font-bold text-purple-700 pt-1">
+            <span>📅 ${escapeHtml(item.date)}</span>
+            <button type="button" class="text-pink-600 hover:underline">삭제</button>
           </div>
-          ${item.image ? `<div class="rounded-xl overflow-hidden border-2 border-black mb-2.5 bg-pink-50"><img src="${item.image}" alt="일상 사진" class="w-full h-52 object-cover" /></div>` : ''}
-          <p class="text-sm text-purple-950 font-bold whitespace-pre-wrap leading-relaxed">${escapeHtml(item.caption || '오늘의 소중한 순간 ✨')}</p>
-        </article>
-      `).join('');
+          ${item.img ? `<img src="${item.img}" alt="일상 사진" class="w-full h-48 object-cover rounded-lg border-2 border-black" />` : ''}
+          <p class="text-sm text-purple-950 font-bold whitespace-pre-wrap break-words">${escapeHtml(item.caption)}</p>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          state.photos = (state.photos || []).filter(p => p.id !== item.id);
+          saveState();
+          renderPhotos();
+        });
+        gallery.appendChild(card);
+      });
     }
 
-    window.deletePhoto = (id) => {
-      state.photos = state.photos.filter(p => p.id !== id);
-      saveState();
-      renderPhotos();
-      showToast('일상 기록을 삭제했어요.');
-    };
-
     // =============================================
-    // 7. TAB 3: 일기 (Long-form Diary)
+    // 7. Diary (비밀 일기장)
     // =============================================
-    const diaryDateInput = document.getElementById('diaryDateInput');
-    const diaryTitleInput = document.getElementById('diaryTitleInput');
-    const diaryContentInput = document.getElementById('diaryContentInput');
-    const diaryList = document.getElementById('diaryList');
-
-    diaryDateInput.value = getTodayStr();
-
     document.querySelectorAll('.mood-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedMood = btn.dataset.mood;
         document.querySelectorAll('.mood-btn').forEach(b => {
-          const active = b.dataset.mood === selectedMood;
-          b.classList.toggle('bg-pink-200', active);
-          b.classList.toggle('scale-110', active);
-          b.classList.toggle('bg-white', !active);
+          b.classList.remove('bg-pink-200', 'scale-110');
+          b.classList.add('bg-white');
         });
+        btn.classList.add('bg-pink-200', 'scale-110');
+        btn.classList.remove('bg-white');
       });
     });
 
     document.getElementById('diaryResetBtn').addEventListener('click', () => {
       editingDiaryId = null;
-      diaryTitleInput.value = '';
-      diaryContentInput.value = '';
-      diaryDateInput.value = getTodayStr();
+      document.getElementById('diaryTitleInput').value = '';
+      document.getElementById('diaryContentInput').value = '';
+      diaryDateInput.value = today;
     });
 
     document.getElementById('diaryForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = diaryTitleInput.value.trim() || '제목 없는 비밀 일기';
-      const content = diaryContentInput.value.trim();
-      const date = diaryDateInput.value || getTodayStr();
-      if (!content) {
-        showToast('일기 내용을 적어주세요! 💭');
+      const title = document.getElementById('diaryTitleInput').value.trim();
+      const content = document.getElementById('diaryContentInput').value.trim();
+      const dateKey = diaryDateInput.value || today;
+      if (!title && !content) {
+        showToast('일기 제목이나 내용을 적어줘! 📔');
         return;
       }
 
+      state.diaries = state.diaries || [];
       if (editingDiaryId) {
         const idx = state.diaries.findIndex(d => d.id === editingDiaryId);
-        if (idx > -1) {
-          state.diaries[idx] = { id: editingDiaryId, date, mood: selectedMood, title, content };
+        if (idx !== -1) {
+          state.diaries[idx] = { ...state.diaries[idx], date: dateKey, mood: selectedMood, title, content };
         }
         editingDiaryId = null;
       } else {
         state.diaries.unshift({
-          id: 'dr_' + Date.now(),
-          date,
+          id: Date.now(),
+          date: dateKey,
           mood: selectedMood,
-          title,
+          title: title || '제목 없음',
           content
         });
       }
-
       saveState();
-      diaryTitleInput.value = '';
-      diaryContentInput.value = '';
+      document.getElementById('diaryTitleInput').value = '';
+      document.getElementById('diaryContentInput').value = '';
       renderDiaries();
-      showToast('비밀 일기 저장 완료! 💌');
+      showToast('일기 저장 완료! 💌');
     });
 
     function renderDiaries() {
-      if (!state.diaries.length) {
-        diaryList.innerHTML = `<div class="text-center py-6 text-sm text-purple-700 bg-white/80 rounded-2xl border-2 border-dashed border-purple-300">아직 작성된 일기가 없어요.<br/>오늘의 이야기를 들려주세요 📔✨</div>`;
+      const wrap = document.getElementById('diaryList');
+      wrap.innerHTML = '';
+      const list = state.diaries || [];
+      if (list.length === 0) {
+        wrap.innerHTML = `<div class="y2k-card rounded-2xl p-5 text-center text-xs text-purple-500 font-bold">아직 작성한 일기가 없어요. 첫 일기를 써보세요! 💭</div>`;
         return;
       }
 
-      diaryList.innerHTML = state.diaries.map(d => `
-        <article class="y2k-card rounded-2xl p-3.5">
-          <div class="flex items-start justify-between gap-2 mb-1.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xl">${d.mood}</span>
-                <h4 class="font-jua text-base sm:text-lg text-purple-950 truncate">${escapeHtml(d.title)}</h4>
-              </div>
-              <p class="text-xs font-bold text-pink-600">${d.date}</p>
+      list.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'y2k-card rounded-2xl p-3.5 space-y-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xl">${escapeHtml(d.mood || '👑')}</span>
+              <h4 class="font-jua text-base text-purple-950 truncate">${escapeHtml(d.title)}</h4>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="editDiary('${d.id}')" class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 border border-black text-xs font-bold">수정</button>
-              <button onclick="deleteDiary('${d.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 border border-black text-xs font-bold">삭제</button>
-            </div>
+            <span class="text-[11px] font-bold text-pink-600 shrink-0">${escapeHtml(d.date)}</span>
           </div>
-          <p class="text-sm text-purple-900 whitespace-pre-wrap leading-relaxed bg-pink-50/70 p-2.5 rounded-xl border border-pink-200">${escapeHtml(d.content)}</p>
-        </article>
-      `).join('');
+          <p class="text-xs sm:text-sm text-purple-900 whitespace-pre-wrap break-words">${escapeHtml(d.content)}</p>
+          <div class="flex justify-end gap-1.5 pt-1">
+            <button type="button" class="edit-btn text-[11px] px-2.5 py-0.5 rounded-full border border-black bg-yellow-100 font-bold">수정</button>
+            <button type="button" class="del-btn text-[11px] px-2.5 py-0.5 rounded-full border border-black bg-pink-100 font-bold">삭제</button>
+          </div>
+        `;
+        card.querySelector('.edit-btn').addEventListener('click', () => {
+          editingDiaryId = d.id;
+          diaryDateInput.value = d.date;
+          document.getElementById('diaryTitleInput').value = d.title;
+          document.getElementById('diaryContentInput').value = d.content;
+          selectedMood = d.mood || '👑';
+          showToast('수정 모드로 불러왔어요!');
+        });
+        card.querySelector('.del-btn').addEventListener('click', () => {
+          state.diaries = state.diaries.filter(item => item.id !== d.id);
+          saveState();
+          renderDiaries();
+        });
+        wrap.appendChild(card);
+      });
     }
 
-    window.editDiary = (id) => {
-      const target = state.diaries.find(d => d.id === id);
-      if (!target) return;
-      editingDiaryId = target.id;
-      diaryDateInput.value = target.date;
-      diaryTitleInput.value = target.title;
-      diaryContentInput.value = target.content;
-      selectedMood = target.mood;
-      document.querySelectorAll('.mood-btn').forEach(b => {
-        const active = b.dataset.mood === selectedMood;
-        b.classList.toggle('bg-pink-200', active);
-        b.classList.toggle('scale-110', active);
-        b.classList.toggle('bg-white', !active);
-      });
-      showToast('일기를 불러왔어요! 수정 후 저장해줘.');
-    };
-
-    window.deleteDiary = (id) => {
-      state.diaries = state.diaries.filter(d => d.id !== id);
-      saveState();
-      renderDiaries();
-    };
-
     // =============================================
-    // 8. TAB 4: 캘린더 (Calendar & Events)
+    // 8. Calendar & Events
     // =============================================
-    const calendarMonthLabel = document.getElementById('calendarMonthLabel');
-    const calendarGrid = document.getElementById('calendarGrid');
-    const selectedCalDateText = document.getElementById('selectedCalDateText');
-    const eventList = document.getElementById('eventList');
-
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
       calMonth--;
       if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -1143,20 +1211,6 @@
       renderCalendar();
     });
 
-    document.getElementById('eventForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('eventTitleInput').value.trim();
-      if (!title) return;
-      const time = document.getElementById('eventTimeInput').value;
-      const category = document.getElementById('eventCategoryInput').value;
-      if (!state.events[selectedCalDate]) state.events[selectedCalDate] = [];
-      state.events[selectedCalDate].push({ id: 'ev_' + Date.now(), time, category, title });
-      document.getElementById('eventTitleInput').value = '';
-      saveState();
-      renderCalendar();
-      showToast('일정이 추가됐어요! 📅💖');
-    });
-
     document.getElementById('jumpToTodoBtn').addEventListener('click', () => {
       todoDateInput.value = selectedCalDate;
       switchTab('todo');
@@ -1164,109 +1218,118 @@
     });
     document.getElementById('jumpToPhotoBtn').addEventListener('click', () => {
       photoDateInput.value = selectedCalDate;
-      photoFilterShowAll = false;
-      togglePhotoFilterBtn.textContent = '선택 날짜만 보기';
+      photoFilterAll = false;
+      document.getElementById('togglePhotoFilterBtn').textContent = '선택 날짜만 보기';
       switchTab('photo');
       renderPhotos();
     });
     document.getElementById('jumpToDiaryBtn').addEventListener('click', () => {
       diaryDateInput.value = selectedCalDate;
       switchTab('diary');
+      renderDiaries();
+    });
+
+    document.getElementById('eventForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('eventTitleInput').value.trim();
+      if (!title) return;
+      const time = document.getElementById('eventTimeInput').value || '';
+      const category = document.getElementById('eventCategoryInput').value || '약속';
+      state.events[selectedCalDate] = state.events[selectedCalDate] || [];
+      state.events[selectedCalDate].push({ id: Date.now(), time, category, title });
+      document.getElementById('eventTitleInput').value = '';
+      saveState();
+      renderCalendar();
+      showToast('일정 추가 완료! 📅');
     });
 
     function renderCalendar() {
-      calendarMonthLabel.textContent = `${calYear}년 ${calMonth + 1}월`;
+      document.getElementById('calendarMonthLabel').textContent = `${calYear}년 ${calMonth + 1}월`;
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
       const firstDay = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-      const todayStr = getTodayStr();
 
-      let html = '';
       for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-12 sm:h-14"></div>`;
+        const empty = document.createElement('div');
+        empty.className = 'h-12 sm:h-14 rounded-xl bg-white/30';
+        grid.appendChild(empty);
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isToday = dateStr === todayStr;
-        const isSelected = dateStr === selectedCalDate;
         const hasEvent = (state.events[dateStr] || []).length > 0;
         const hasTodo = (state.todos[dateStr] || []).length > 0;
-        const hasPhoto = state.photos.some(p => p.date === dateStr);
-        const hasDiary = state.diaries.some(dr => dr.date === dateStr);
+        const hasPhoto = (state.photos || []).some(p => p.date === dateStr);
+        const hasDiary = (state.diaries || []).some(dr => dr.date === dateStr);
+        const isSelected = dateStr === selectedCalDate;
 
-        html += `
-          <button onclick="selectCalDate('${dateStr}')" class="h-12 sm:h-14 rounded-xl border-2 flex flex-col items-center justify-center transition ${
-            isSelected
-              ? 'border-black bg-gradient-to-b from-pink-400 to-fuchsia-600 text-white shadow-[0_2px_0_#000]'
-              : isToday
-              ? 'border-pink-600 bg-yellow-100 text-purple-950 font-bold'
-              : 'border-black/20 bg-white/85 text-purple-950 hover:bg-pink-100'
-          }">
-            <span class="font-jua text-xs sm:text-sm leading-none">${d}</span>
-            <div class="flex items-center gap-0.5 mt-1 h-2">
-              ${hasEvent ? '<span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>' : ''}
-              ${hasTodo ? '<span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>' : ''}
-              ${hasPhoto ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>' : ''}
-              ${hasDiary ? '<span class="w-1.5 h-1.5 rounded-full bg-fuchsia-500"></span>' : ''}
-            </div>
-          </button>
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `h-12 sm:h-14 rounded-xl border-2 flex flex-col items-center justify-between py-1 px-0.5 transition ${
+          isSelected
+            ? 'border-black bg-pink-200 shadow-[2px_2px_0_#000]'
+            : 'border-purple-200 bg-white/90 hover:bg-pink-50'
+        }`;
+        cell.innerHTML = `
+          <span class="text-xs font-bold ${dateStr === today ? 'text-pink-600 underline' : 'text-purple-950'}">${d}</span>
+          <div class="flex items-center gap-0.5 h-2">
+            ${hasEvent ? '<span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>' : ''}
+            ${hasTodo ? '<span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>' : ''}
+            ${hasPhoto ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' : ''}
+            ${hasDiary ? '<span class="w-1.5 h-1.5 rounded-full bg-fuchsia-600"></span>' : ''}
+          </div>
         `;
+        cell.addEventListener('click', () => {
+          selectedCalDate = dateStr;
+          renderCalendar();
+        });
+        grid.appendChild(cell);
       }
 
-      calendarGrid.innerHTML = html;
-      renderEventsForSelectedDate();
-    }
-
-    window.selectCalDate = (dateStr) => {
-      selectedCalDate = dateStr;
-      renderCalendar();
-    };
-
-    function renderEventsForSelectedDate() {
-      selectedCalDateText.textContent = selectedCalDate;
-      const items = state.events[selectedCalDate] || [];
-      if (!items.length) {
-        eventList.innerHTML = `<li class="text-center py-4 text-xs sm:text-sm text-purple-600 bg-pink-50/70 rounded-xl border border-dashed border-pink-300">이 날짜에 등록된 일정이 없어요.</li>`;
+      document.getElementById('selectedCalDateText').textContent = selectedCalDate;
+      const ul = document.getElementById('eventList');
+      ul.innerHTML = '';
+      const evList = state.events[selectedCalDate] || [];
+      if (evList.length === 0) {
+        ul.innerHTML = `<li class="text-center text-xs text-purple-400 py-4 font-bold">선택한 날짜에 일정이 없어요.</li>`;
         return;
       }
-      eventList.innerHTML = items.map(ev => `
-        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 border-black bg-white shadow-[2px_2px_0_#9400d3]">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded-full bg-purple-100 border border-black text-[11px] font-bold shrink-0">${ev.category}</span>
-            ${ev.time ? `<span class="text-xs font-bold text-pink-600 shrink-0">${ev.time}</span>` : ''}
-            <span class="text-sm font-bold text-purple-950 truncate">${escapeHtml(ev.title)}</span>
+
+      evList.forEach(ev => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-2 border-black bg-white text-sm';
+        li.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 border border-black mr-1.5">${escapeHtml(ev.category)}</span>
+            ${ev.time ? `<span class="text-xs font-bold text-purple-700 mr-1">${escapeHtml(ev.time)}</span>` : ''}
+            <span class="font-bold text-purple-950 break-all">${escapeHtml(ev.title)}</span>
           </div>
-          <button onclick="deleteEvent('${selectedCalDate}', '${ev.id}')" class="text-xs px-2 py-1 rounded-lg bg-red-100 hover:bg-red-200 border border-black font-bold shrink-0">삭제</button>
-        </li>
-      `).join('');
+          <button type="button" class="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 border border-black font-bold shrink-0">삭제</button>
+        `;
+        li.querySelector('button').addEventListener('click', () => {
+          state.events[selectedCalDate] = evList.filter(i => i.id !== ev.id);
+          saveState();
+          renderCalendar();
+        });
+        ul.appendChild(li);
+      });
     }
 
-    window.deleteEvent = (date, id) => {
-      state.events[date] = (state.events[date] || []).filter(e => e.id !== id);
-      saveState();
-      renderCalendar();
-    };
-
-    // Utility: Escape HTML to prevent XSS
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
+    // =============================================
+    // 9. Initial Render
+    // =============================================
     function renderAll() {
-      switchTab(currentTab);
+      renderStickers();
       renderTodos();
       renderPhotos();
       renderDiaries();
       renderCalendar();
-      renderStickers();
     }
 
-    // Initialize default view
-    renderStickers();
+    switchTab('todo');
+    renderAll();
   </script>
 </body>
 </html>
