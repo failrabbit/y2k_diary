@@ -1009,17 +1009,51 @@
     const photoPreviewWrap = document.getElementById('photoPreviewWrap');
     const photoPreviewImg = document.getElementById('photoPreviewImg');
 
-    photoFileInput.addEventListener('change', (e) => {
+    // 사진을 localStorage에 넉넉히 저장하기 위해 자동 리사이즈 및 압축(JPEG)
+    function compressImageFile(file, maxSize = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('파일 읽기 실패'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('이미지 로드 실패'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoFileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      photoFileName.textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        pendingPhotoDataUrl = ev.target.result;
+      photoFileName.textContent = `${file.name} (용량 최적화 중...)`;
+      try {
+        pendingPhotoDataUrl = await compressImageFile(file, 900, 0.72);
         photoPreviewImg.src = pendingPhotoDataUrl;
         photoPreviewWrap.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
+        photoFileName.textContent = file.name;
+      } catch (err) {
+        photoFileName.textContent = '이미지 처리에 실패했어요 😢';
+        showToast('⚠️ 사진을 불러오지 못했어요.');
+      }
     });
 
     document.getElementById('clearPreviewBtn').addEventListener('click', () => {
